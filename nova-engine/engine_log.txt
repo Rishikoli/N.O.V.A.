@@ -1,0 +1,106 @@
+   Compiling nova-engine v0.4.0 (/home/aditya/N.O.V.A./nova-engine)
+warning: unused import: `info`
+ --> src/agents/navigator.rs:5:15
+  |
+5 | use tracing::{info, info_span, warn};
+  |               ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Message`, `WebSocketUpgrade`, and `WebSocket`
+ --> src/main.rs:5:21
+  |
+5 | use ax_extract_ws::{Message, WebSocket, WebSocketUpgrade};
+  |                     ^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^^^^^
+
+warning: methods `vel_vec` and `propagated` are never used
+  --> src/physics/types.rs:31:12
+   |
+27 | impl DebrisObject {
+   | ----------------- methods in this implementation
+...
+31 |     pub fn vel_vec(&self) -> Vec3 {
+   |            ^^^^^^^
+...
+36 |     pub fn propagated(&self, dt_sec: f32) -> Self {
+   |            ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `update`, `remove`, `nearest_n`, `object_count`, and `cell_size` are never used
+   --> src/physics/spatial_hash.rs:74:12
+    |
+ 29 | impl SpatialHash {
+    | ---------------- methods in this implementation
+...
+ 74 |     pub fn update(&mut self, obj: DebrisObject) {
+    |            ^^^^^^
+...
+ 93 |     pub fn remove(&mut self, id: u32) {
+    |            ^^^^^^
+...
+143 |     pub fn nearest_n(&self, centre: Vec3, search_radius_km: f32, n: usize) -> Vec<&DebrisObject> {
+    |            ^^^^^^^^^
+...
+155 |     pub fn object_count(&self) -> usize { self.objects.len() }
+    |            ^^^^^^^^^^^^
+156 |     pub fn cell_count(&self)   -> usize { self.grid.len() }
+157 |     pub fn cell_size(&self)    -> f32   { self.cell_size_km }
+    |            ^^^^^^^^^
+
+warning: methods `evaluate_propagated` and `evaluate_grid` are never used
+   --> src/physics/risk_field.rs:97:12
+    |
+ 22 | impl<'a> RiskField<'a> {
+    | ---------------------- methods in this implementation
+...
+ 97 |     pub fn evaluate_propagated(&self, point: Vec3, dt_sec: f32) -> f32 {
+    |            ^^^^^^^^^^^^^^^^^^^
+...
+113 |     pub fn evaluate_grid(
+    |            ^^^^^^^^^^^^^
+
+warning: trait `Agent` is never used
+  --> src/agents/agent_trait.rs:11:11
+   |
+11 | pub trait Agent: Send + Sync {
+   |           ^^^^^
+
+warning: method `name` is never used
+  --> src/agents/orchestrator.rs:85:12
+   |
+24 | impl OrchestratorAgent {
+   | ---------------------- method in this implementation
+...
+85 |     pub fn name(&self) -> &str { "Orchestrator" }
+   |            ^^^^
+
+warning: field `cell_size_km` is never read
+  --> src/agents/guardian.rs:14:9
+   |
+13 | pub struct GuardianConfig {
+   |            -------------- field in this struct
+14 |     pub cell_size_km:         f32,
+   |         ^^^^^^^^^^^^
+
+warning: method `name` is never used
+  --> src/agents/guardian.rs:51:12
+   |
+37 | impl GuardianAgent {
+   | ------------------ method in this implementation
+...
+51 |     pub fn name(&self) -> &str { "Guardian" }
+   |            ^^^^
+
+warning: method `name` is never used
+  --> src/agents/navigator.rs:23:12
+   |
+18 | impl NavigatorAgent {
+   | ------------------- method in this implementation
+...
+23 |     pub fn name(&self) -> &str { "Navigator" }
+   |            ^^^^
+
+warning: `nova-engine` (bin "nova") generated 10 warnings (run `cargo fix --bin "nova" -p nova-engine` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.01s
+     Running `target/debug/nova`

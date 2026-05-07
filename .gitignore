@@ -1,0 +1,38 @@
+# Build artifacts
+build/
+bin/
+obj/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# Models
+models/
+*.bin
+*.gguf
+
+# Node.js
+node_modules/
+dist/
+.next/
+out/
+build/
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Submodules/External (if they are independent)
+# llama.cpp/
+# nova-engine/

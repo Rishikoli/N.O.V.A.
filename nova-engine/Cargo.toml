@@ -1,0 +1,59 @@
+[package]
+name        = "nova-engine"
+version     = "0.4.0"
+edition     = "2021"
+description = "N.O.V.A. Navigational Orbital Visualizer & AI — Rust Engine"
+authors     = ["N.O.V.A. Mission Control"]
+
+[[bin]]
+name = "nova"
+path = "src/main.rs"
+
+
+[dependencies]
+# Math — high-performance linear algebra (replaces GLM)
+nalgebra    = "0.33"
+sgp4        = "0.2"
+chrono      = { version = "0.4", features = ["serde"] }
+
+
+
+# Async runtime — powers the multi-agent event loop
+tokio       = { version = "1", features = ["full"] }
+async-trait = "0.1"
+
+
+# Safe shared state — Arc<RwLock<T>> ergonomics
+parking_lot = "0.12"
+
+# Serialization — replaces nlohmann/json
+serde       = { version = "1", features = ["derive"] }
+serde_json  = "1"
+
+# API server — replaces FastAPI (Axum is the Tokio-native framework)
+axum        = { version = "0.7", features = ["json", "macros", "ws"] }
+
+tower       = "0.4"
+tower-http  = { version = "0.5", features = ["cors", "trace"] }
+
+# OpenAPI / Swagger UI generation — replaces manual Swagger annotations
+utoipa      = { version = "4", features = ["axum_extras"] }
+utoipa-swagger-ui = { version = "7", features = ["axum"] }
+
+
+
+# Logging
+tracing             = "0.1"
+tracing-subscriber  = { version = "0.3", features = ["env-filter"] }
+
+# Random (for mock debris generation)
+rand        = "0.8"
+
+# Timer / timing utilities
+tokio-metrics = { version = "0.3", optional = true }
+
+[profile.release]
+opt-level   = 3
+lto         = true
+codegen-units = 1
+panic       = "abort"

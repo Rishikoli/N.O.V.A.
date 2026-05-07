@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  --color-bg: #000000;
+  --color-fg: #ffffff;
+  --color-accent: #ff4500;
+  --color-accent-dim: rgba(255, 69, 0, 0.3);
+  --color-gray-dark: #1a1a1a;
+  --color-gray: #333333;
+  --color-gray-light: #666666;
+  
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+  
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow: hidden; /* Mission control doesn't scroll globally */
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-sm);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Scrollbar for dense areas */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-left: 1px solid var(--color-gray);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-light);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Animations (Signal Driven Only) */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s infinite steps(1);
+}
+
+@keyframes pulse {
+  0% { opacity: 1; box-shadow: 0 0 0px var(--color-accent); }
+  50% { opacity: 0.8; box-shadow: 0 0 10px var(--color-accent); }
+  100% { opacity: 1; box-shadow: 0 0 0px var(--color-accent); }
+}
+
+.critical-pulse {
+  animation: pulse 2s infinite ease-in-out;
+}
